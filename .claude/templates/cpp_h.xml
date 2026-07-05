@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<templates>
+  <template
+    id="cpp_h"
+    name="C++ Header File"
+    description="C++ header file template with copyright header and include guard"
+    context="org.eclipse.cdt.core.cxxHeader"
+    enabled="true"
+    autoinsert="true">
+/*******************************************************************************
+ *                 Copyright notice
+ *
+ * 1. This copyright notice is a legal statement of HangZhou Changchuan Technol-
+ *    ogy Co.,Ltd. This statement covers all versions of the software product,
+ *    including existing and future updates,as well as source code, object code,
+ *    documentation, and any software provided in the software maintenance and
+ *    support services, query methods, data, etc.
+ *
+ * 2. The copyrights, trademarks, patents and other intellectual property rights
+ *    of this software work belong to HangZhou Changchuan Technology Co.,Ltd.The
+ *    rights are protected by relevant intellectual property laws and internati-
+ *    onal treaties, such as the Copyright Law of the People's Republic of China
+ *    , the Computer Software Protection Regulations, the Patent Law of the Peo-
+ *    ple's Republic of China, the Berne Convention, and the Agreement on Trade-
+ *    Related Aspects of Intellectual Property Rights.
+ *
+ * 3. No company or individual may modify, use, copy, intercept, compile, upload,
+ *    download, reproduce or transmit any part of the software works at any
+ *    destination without the written authorization of HangZhou Changchuan Tech-
+ *    nology Co.,Ltd. Otherwise, the act will be regarded as infringement, and
+ *    HangZhou Changchuan Technology Co.,Ltd. reserves the right to pursue its
+ *    legal responsibility according to law.
+ *
+ ******************************************************************************/
+/*
+ *  File Name  : ${file_name}
+ *  Created on : ${currentDate:date('yyyy.MM.dd')}
+ *  Version    : V1.0
+ *  Author     : ${user}
+ *  Description: TODO
+ *
+ ******************************************************************************/
+/*
+ * History
+ *-----------------------------------------------------------------------------
+ *  Date        Author      Version     Comments
+ *-----------------------------------------------------------------------------
+ *  ${currentDate:date('yyyy.MM.dd')}   ${user}     V1.0        Initialization
+ ******************************************************************************/
+#ifndef ${include_guard_symbol}
+#define ${include_guard_symbol}
+
+${includes}
+
+${namespace_begin}
+
+${declarations}
+
+${namespace_end}
+
+#endif /* ${include_guard_symbol} */
+  </template>
+</templates>

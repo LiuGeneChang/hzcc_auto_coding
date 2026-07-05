@@ -1,0 +1,267 @@
+# clang-format v16 配置文件
+# 基于决策文档 clang_format_decision.md 生成
+# 生成日期: 2025-12-30
+# 版本：v1.0
+---
+Language: Cpp  # 语言：C++
+
+# ============================================================================
+# 一、基础配置 (1-6)
+# ============================================================================
+BasedOnStyle: LLVM              # 基于 LLVM 样式
+IndentWidth: 4                  # 缩进宽度：4 空格
+TabWidth: 4                     # 制表符宽度：4
+UseTab: Never                   # 使用制表符：从不
+ColumnLimit: 160                # 列宽限制：160 字符
+AccessModifierOffset: -4        # 访问修饰符偏移：-4（与类成员对齐）
+
+# ============================================================================
+# 二、对齐配置 (7-12)
+# ============================================================================
+AlignAfterOpenBracket: Align    # 开括号后对齐：对齐
+AlignConsecutiveAssignments: false  # 连续赋值对齐：关闭
+AlignConsecutiveDeclarations: false # 连续声明对齐：关闭
+AlignEscapedNewlines: Left      # 转义换行符对齐：左对齐
+AlignOperands: AlignAfterOperator   # 操作数对齐：操作符后对齐
+AlignTrailingComments:          # 尾随注释对齐
+  Kind: Always                  #   类型：始终对齐
+  OverEmptyLines: 0             #   跨空行数：0
+
+# ============================================================================
+# 三、短语句配置 (13-18)
+# ============================================================================
+AllowAllParametersOfDeclarationOnNextLine: true  # 允许声明参数全放下一行
+AllowShortBlocksOnASingleLine: Never    # 短代码块单行：从不
+AllowShortCaseLabelsOnASingleLine: false  # 短 case 标签单行：关闭
+AllowShortFunctionsOnASingleLine: None  # 短函数单行：禁止
+AllowShortIfStatementsOnASingleLine: Never  # 短 if 语句单行：从不
+AllowShortLoopsOnASingleLine: false     # 短循环单行：关闭
+
+# ============================================================================
+# 四、换行配置 (20-22)
+# ============================================================================
+AlwaysBreakAfterReturnType: None        # 返回类型后换行：不换行
+AlwaysBreakBeforeMultilineStrings: false  # 多行字符串前换行：关闭
+AlwaysBreakTemplateDeclarations: Yes    # 模板声明换行：总是
+
+# ============================================================================
+# 五、参数打包 (23-24)
+# ============================================================================
+BinPackArguments: true          # 参数装箱：尽量放同一行
+BinPackParameters: true         # 形参装箱：尽量放同一行
+
+# ============================================================================
+# 六、大括号样式 (25-27) - Allman 风格
+# ============================================================================
+BreakBeforeBraces: Custom       # 大括号换行：自定义
+BraceWrapping:                  # 大括号换行详细设置
+  AfterCaseLabel: true          #   case 标签后：换行
+  AfterClass: true              #   类定义后：换行
+  AfterControlStatement: Always #   控制语句后：总是换行
+  AfterEnum: true               #   枚举后：换行
+  AfterFunction: true           #   函数后：换行
+  AfterNamespace: true          #   命名空间后：换行
+  AfterStruct: true             #   结构体后：换行
+  AfterUnion: true              #   联合体后：换行
+  AfterExternBlock: true        #   extern 块后：换行
+  BeforeCatch: true             #   catch 前：换行
+  BeforeElse: true              #   else 前：换行
+  BeforeLambdaBody: true        #   Lambda 体前：换行
+  BeforeWhile: true             #   while 前：换行
+  IndentBraces: false           #   缩进大括号：关闭
+  SplitEmptyFunction: true      #   分割空函数：开启
+  SplitEmptyRecord: true        #   分割空记录：开启
+  SplitEmptyNamespace: true     #   分割空命名空间：开启
+BreakBeforeBinaryOperators: None  # 二元操作符前换行：不换行
+
+# ============================================================================
+# 七、断行配置 (28, 31)
+# ============================================================================
+BreakBeforeTernaryOperators: true   # 三元操作符前换行：开启
+BreakStringLiterals: true           # 字符串字面量换行：开启
+
+# ============================================================================
+# 八、注释与宏 (32, 40)
+# ============================================================================
+CommentPragmas: 'NOLINT'        # 注释指令正则：NOLINT
+ForEachMacros:                  # [40] foreach 宏列表
+  - foreach
+  - Q_FOREACH
+  - BOOST_FOREACH
+
+# ============================================================================
+# 九、缩进配置 (34-35, 43-44, 51)
+# ============================================================================
+ConstructorInitializerIndentWidth: 4  # 构造函数初始化列表缩进：4
+ContinuationIndentWidth: 4      # 续行缩进：4
+IndentCaseLabels: true          # case 标签缩进：开启
+IndentWrappedFunctionNames: false  # 换行函数名缩进：关闭
+NamespaceIndentation: None      # 命名空间缩进：不缩进
+
+# ============================================================================
+# 十、C++特性 (36)
+# ============================================================================
+Cpp11BracedListStyle: true      # C++11 大括号列表样式：开启
+
+# ============================================================================
+# 十一、指针对齐 (37, 61)
+# ============================================================================
+DerivePointerAlignment: false   # 推导指针对齐：关闭
+PointerAlignment: Left          # 指针对齐：靠左 (int* p)
+
+# ============================================================================
+# 十二、格式控制 (38-39)
+# ============================================================================
+DisableFormat: false            # 禁用格式化：关闭
+ExperimentalAutoDetectBinPacking: false  # 实验性自动检测装箱：关闭
+
+# ============================================================================
+# 十三、语言特定 (48-50)
+# ============================================================================
+MacroBlockBegin: ''             # 宏块开始标记
+MacroBlockEnd: ''               # 宏块结束标记
+MaxEmptyLinesToKeep: 1          # 最大保留空行数：1
+
+# ============================================================================
+# 十四、惩罚分数 (55-60)
+# ============================================================================
+PenaltyBreakBeforeFirstCallParameter: 1  # 首个调用参数前换行惩罚
+PenaltyBreakComment: 300        # 注释换行惩罚
+PenaltyBreakFirstLessLess: 120  # 首个 << 前换行惩罚
+PenaltyBreakString: 1000        # 字符串换行惩罚
+PenaltyExcessCharacter: 1000000 # 超出列宽惩罚
+PenaltyReturnTypeOnItsOwnLine: 200  # 返回类型独占一行惩罚
+
+# ============================================================================
+# 十五、空格配置 (62-71, 74)
+# ============================================================================
+ReflowComments: true            # 重排注释：开启
+SortIncludes: CaseSensitive     # 排序 Include：区分大小写
+SpaceAfterCStyleCast: false     # C 风格转换后空格：关闭
+SpaceAfterTemplateKeyword: true # template 关键字后空格：开启
+SpaceBeforeAssignmentOperators: true  # 赋值操作符前空格：开启
+SpaceBeforeParens: ControlStatements  # 括号前空格：控制语句
+SpacesBeforeTrailingComments: 2 # 尾随注释前空格数：2
+SpacesInAngles: Never           # 尖括号内空格：从不
+SpacesInContainerLiterals: false  # 容器字面量内空格：关闭
+SpacesInSquareBrackets: false   # 方括号内空格：关闭
+
+# ============================================================================
+# 十六、标准与宏 (75-76, 113-115)
+# ============================================================================
+Standard: c++17                 # [75] C++ 标准：C++17
+TypenameMacros:                 # [76] typename 宏列表
+  - typename
+AttributeMacros:                # [113] 属性宏列表
+  - __capability
+StatementMacros:                # [114] 语句宏列表
+  - Q_UNUSED
+  - QT_REQUIRE_VERSION
+WhitespaceSensitiveMacros:      # [115] 空白敏感宏列表
+  - STRINGIZE
+  - PP_STRINGIZE
+  - BOOST_PP_STRINGIZE
+  - NS_SWIFT_NAME
+  - CF_SWIFT_NAME
+  - RPC_DESCRIBE
+
+# ============================================================================
+# 十七、Lambda 表达式 (77-78)
+# ============================================================================
+AllowShortLambdasOnASingleLine: Inline  # 短 Lambda 单行：内联时
+LambdaBodyIndentation: Signature  # Lambda 体缩进：相对签名
+
+# ============================================================================
+# 十八、代码质量与安全 (80-83)
+# ============================================================================
+InsertBraces: true              # 插入大括号：开启（单行语句加大括号）
+RemoveSemicolon: true           # 移除多余分号：开启
+InsertNewlineAtEOF: true        # 文件末尾插入换行：开启
+FixNamespaceComments: true      # 修复命名空间注释：开启
+
+# ============================================================================
+# 十九、构造函数 (84-88)
+# ============================================================================
+BreakConstructorInitializers: BeforeColon  # 构造函数初始化换行：冒号前
+PackConstructorInitializers: BinPack  # 打包构造函数初始化器：装箱
+BreakInheritanceList: BeforeColon  # 继承列表换行：冒号前
+SpaceBeforeCtorInitializerColon: true  # 构造函数初始化冒号前空格：开启
+SpaceBeforeInheritanceColon: true  # 继承冒号前空格：开启
+
+# ============================================================================
+# 二十、命名空间与枚举 (89-90)
+# ============================================================================
+CompactNamespaces: false        # 紧凑命名空间：关闭
+AllowShortEnumsOnASingleLine: false  # 短枚举单行：关闭
+
+# ============================================================================
+# 二十一、访问修饰符 (91-94)
+# ============================================================================
+EmptyLineAfterAccessModifier: Never  # 访问修饰符后空行：从不
+EmptyLineBeforeAccessModifier: LogicalBlock  # 访问修饰符前空行：逻辑块
+IndentAccessModifiers: false    # 缩进访问修饰符：关闭
+SeparateDefinitionBlocks: Leave # 分离定义块：保留原样
+
+# ============================================================================
+# 二十二、缩进补充 (95-99)
+# ============================================================================
+IndentCaseBlocks: false         # case 块缩进：关闭
+IndentExternBlock: AfterExternBlock  # extern 块缩进：在 extern 块后
+IndentGotoLabels: true          # goto 标签缩进：开启
+IndentPPDirectives: None        # 预处理指令缩进：不缩进
+PPIndentWidth: -1               # 预处理缩进宽度：-1（使用 IndentWidth）
+
+# ============================================================================
+# 二十三、引用与指针 (100-102)
+# ============================================================================
+ReferenceAlignment: Pointer     # 引用对齐：与指针相同
+QualifierAlignment: Leave       # 限定符对齐：保留原样
+SpaceAroundPointerQualifiers: Default  # 指针限定符周围空格：默认
+
+# ============================================================================
+# 二十四、空格补充 (103-109)
+# ============================================================================
+SpaceBeforeCpp11BracedList: false  # C++11 大括号列表前空格：关闭
+SpaceInEmptyBlock: false        # 空块内空格：关闭
+SpaceAfterLogicalNot: false     # 逻辑非后空格：关闭
+BitFieldColonSpacing: Both      # 位域冒号空格：两侧都有
+SpaceBeforeCaseColon: false     # case 冒号前空格：关闭
+SpaceBeforeRangeBasedForLoopColon: true  # 范围 for 冒号前空格：开启
+SpaceBeforeSquareBrackets: false  # 方括号前空格：关闭
+
+# ============================================================================
+# 二十五、Include (110-111)
+# ============================================================================
+IncludeBlocks: Preserve         # Include 块：保留原样
+IncludeCategories:              # Include 分类规则
+  - Regex: '^<.*\.h>'           #   C 标准库 (stdio.h, stdlib.h)
+    Priority: 1
+  - Regex: '^<.*>'              #   C++ 标准库 (vector, string)
+    Priority: 2
+  - Regex: '^".*"'              #   项目头文件
+    Priority: 3
+IncludeIsMainRegex: '(_test|_unittest)?$'  # 主文件正则
+SortUsingDeclarations: Lexicographic  # 排序 using 声明：字典序
+
+# ============================================================================
+# 二十六、属性与宏 (112)
+# ============================================================================
+BreakAfterAttributes: Leave     # 属性后换行：保留原样
+
+# ============================================================================
+# 二十七、惩罚补充 (116-119)
+# ============================================================================
+PenaltyBreakAssignment: 2       # 赋值换行惩罚
+PenaltyBreakOpenParenthesis: 0  # 开括号换行惩罚
+PenaltyBreakTemplateDeclaration: 10  # 模板声明换行惩罚
+PenaltyIndentedWhitespace: 0    # 缩进空白惩罚
+
+# ============================================================================
+# 二十八、其他 (120, 122-125)
+# ============================================================================
+LineEnding: DeriveCRLF          # 行尾：自动推导（偏向 CRLF）
+AllowAllArgumentsOnNextLine: true  # 允许所有参数放下一行
+RemoveBracesLLVM: false         # 移除 LLVM 风格多余大括号：关闭
+AlignArrayOfStructures: Left    # 结构体数组对齐：左对齐
+AlignConsecutiveBitFields: true # 连续位域对齐：开启
+...
