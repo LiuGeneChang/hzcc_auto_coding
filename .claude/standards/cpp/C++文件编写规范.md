@@ -73,7 +73,7 @@ stdint.h              // 与系统文件冲突
 | Created on | `${currentDate:date('yyyy.MM.dd')}` | `2026.06.15` |
 | Version | `V1.0` | `V1.0` |
 | Author | `${user}` | `Zhang San` |
-| Description | `TODO`（需手动填写） | `网络客户端模块对外接口` |
+| Description | `TODO`（生成时由 AI 替换为实际描述） | `网络客户端模块对外接口` |
 
 ### 2.3 历史记录
 
@@ -169,14 +169,14 @@ XML 模板文件中使用的变量说明：
 
 ```
 project/
-├── include/                    // 对外公开头文件（人工维护，AI 不写）
+├── include/                    // 对外公开头文件（仅用户明确要求对外时，AI 可写入）
 │   ├── module_name/
-│   │   └── module_name.h
+│   │   └── module_name.h       // 模块对外公开接口
 │   └── utils/
 │       └── utils_string.h
-├── src/                        // AI 生成文件的唯一根目录
+├── src/                        // AI 生成文件的默认根目录
 │   ├── module_name/
-│   │   ├── module_name.h       // 模块头文件
+│   │   ├── module_name.h       // 模块内部头文件（默认）
 │   │   ├── module_name.cpp     // 模块实现
 │   │   └── internal/           // 内部实现
 │   │       ├── helper.h
@@ -191,6 +191,15 @@ project/
 └── README.md
 ```
 
+### 4.1 头文件放置原则
+
+**默认内部，明确才对外：** 只要用户没有明确说"对外暴露"、"公共接口"、"跨模块"、"API"、"SDK" 等关键词，头文件统一放入 `src/<模块名>/`。仅当用户明确要求对外暴露时，头文件才放入 `include/<模块名>/`。
+
+| 用户需求 | .h 路径 |
+|---------|--------|
+| 默认（未提及对外） | `src/<模块名>/<模块名>.h` |
+| 明确要求对外/公共/API | `include/<模块名>/<模块名>.h` |
+
 ---
 
 ## 5. 总结
@@ -202,6 +211,7 @@ project/
 2. **可读性** — 命名以清晰表达意图为第一原则
 3. **可维护性** — 文件结构清晰，便于后续维护
 4. **安全性** — 头文件保护、命名空间隔离，避免符号冲突
+5. **默认内部** — 头文件默认放入 `src/<模块名>/`，仅用户明确要求对外时才放入 `include/<模块名>/`
 
 ---
 
@@ -217,6 +227,13 @@ project/
 这两个 XML 文件是 Eclipse CDT 风格的代码模板。可使用 `tools/gen_from_template.py` 脚本自动生成文件：
 
 ```bash
+# 内部头文件（默认）
+python tools/gen_from_template.py \
+    --template .claude/templates/cpp_h.xml \
+    --output src/module_name/module_name.h \
+    --file-name module_name.h
+
+# 对外头文件（仅用户明确要求时）
 python tools/gen_from_template.py \
     --template .claude/templates/cpp_h.xml \
     --output include/module_name/module_name.h \
@@ -227,6 +244,6 @@ python tools/gen_from_template.py \
 
 ---
 
-*文档版本：V2.4*  
-*最后更新：2026-06-27*  
-*修订说明：分离对外接口头文件到 include/，与 src/ 实现代码隔离*
+*文档版本：V2.5*  
+*最后更新：2026-07-05*  
+*修订说明：① 明确头文件放置原则（默认内部 src/，仅明确要求对外时才放 include/）② AI 可编辑 include/ 已有文件以满足跨模块依赖维护*

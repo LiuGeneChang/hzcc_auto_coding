@@ -42,7 +42,7 @@
 - 使用 `#pragma once` 或标准 include guard。
 - 头文件应自包含，不依赖隐含包含。
 - 尽量前向声明，减少 `#include` 依赖。
-- 公共头文件置于独立目录（如 `include/`）。
+- 公共头文件置于独立目录（如 `include/`，仅用户明确要求对外时使用）。
 
 ---
 
@@ -818,8 +818,11 @@ CWidget(int iSize, const std::string& strName) : m_iSize(iSize), m_strName(strNa
 ```
 
 #### 规则 82：公共头文件放单独目录，模块目录不超过 2 层
+
+公共头文件（仅用户明确要求对外暴露时）放入 `include/` 目录；默认内部头文件放入 `src/<模块名>/`。AI 可编辑 `include/` 下已有文件以满足跨模块依赖维护。
 ```
-include/          ← 公共头文件
+include/              ← 公共头文件（仅用户明确要求对外时，AI 可写入）
+src/<模块名>/         ← 内部头文件（默认）+ 源文件
 module/
 ├── interface.h
 ├── internal/

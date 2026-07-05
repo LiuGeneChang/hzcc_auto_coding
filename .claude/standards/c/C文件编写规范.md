@@ -75,7 +75,7 @@ myfile                  // 缺少扩展名
 | Created on | `${currentDate:date('yyyy.MM.dd')}` | `2026.06.17` |
 | Version | `V1.0` | `V1.0` |
 | Author | `${user}` | `Zhang San` |
-| Description | `TODO`（需手动填写） | `RTC 设备模块对外接口` |
+| Description | `TODO`（生成时由 AI 替换为实际描述） | `RTC 设备模块对外接口` |
 
 ### 2.3 历史记录
 
