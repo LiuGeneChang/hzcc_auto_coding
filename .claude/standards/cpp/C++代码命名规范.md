@@ -33,22 +33,37 @@ $$\text{变量名} = \text{[1. 空间前缀]} + \text{[2. 局部静态]} + \text
 
 ---
 
-## 🛠️ 第二部分：类内、全局、局部静态标准唯一判定表
+## 🛠️ 第二部分 A：变量命名——类内、全局、局部作用域唯一判定表
 
 > ⚠️ **防幻觉红线（全网隔离令）**：特种静态修饰 `s_` **只能且必须**在函数/局部大括号 `{}` 内部使用。类内和全局绝对禁止出现 `s_`，其静态生命周期纯靠 C++ 关键字 `static` 表达。
 
-| 场景位置   | 常量/变量类型                  | C++ 关键字  | 唯一空间前缀 | 黄金代码示例                                      | 判定线逻辑（AI/开发者必背）                                   |
-| ---------- | ------------------------------ | ----------- | ------------ | ------------------------------------------------- | ------------------------------------------------------------- |
-| **类内部** | 普通成员变量                   | *无*        | `m_`         | `int m_iCount;`                                   | 属于类实例。                                                  |
-| **类内部** | **静态成员变量**               | `static`    | `m_`         | `static int m_iInstanceCount;`                    | 属于类本身。不带 `s_`，命名与普通成员一致，靠 `static` 区分。 |
-| **类内部** | **静态常量 / `constexpr**`     | `static`    | `m_`         | `static constexpr double m_dPi;`                  | 属于类本身的只读资产，统一使用 `m_` 空间前缀。                |
-| **全局域** | 普通全局变量                   | *无*        | `g_`         | `int g_iGlobalTotal;`                             | 属于外部链接全局变量。                                        |
-| **全局域** | **全局静态变量**               | `static`    | `g_`         | `static int g_iInternalCounter;`                  | 属于文件内静态变量，同样由 `g_` 统治，不带 `s_`。             |
-| **全局域** | **全局常量 / `constexpr**`     | `constexpr` | `g_`         | `constexpr int g_iMaxConn = 100;`                 | 全局不可变常量，统一加 `g_` 前缀，保持全局资产高度一致。      |
-| **局部域** | 普通局部变量 / 参数            | *无*        | *无*         | `int iCallCount = 0;`                             | 局部域安全，普通变量禁止任何空间/静态前缀。                   |
-| **局部域** | 局部普通常量                   | `const`     | *无*         | `const double dTaxRate = 0.05;`                   | 函数内非静态的普通只读变量，禁止任何空间/静态前缀。           |
-| **局部域** | **局部静态变量**               | `static`    | **`s_`**     | `static int s_iCallCount = 0;`                    | **【局部特例】** 函数内静态变量，强制加 `s_` 以警示生命周期。 |
-| **局部域** | **局部静态常量 / `constexpr**` | `static`    | **`s_`**     | `static constexpr double s_dLocalFactor = 1.414;` | **【局部特例】** 函数内静态常量，强制加 `s_`。                |
+### 表格 1：变量（Variables）命名规范
+
+| 场景位置   | 变量类型                   | C++ 关键字  | 唯一空间前缀 | 黄金代码示例                                      | 判定线逻辑（AI/开发者必背）                                   |
+| ---------- | -------------------------- | ----------- | ------------ | ------------------------------------------------- | ------------------------------------------------------------- |
+| **类内部** | 普通成员变量               | *无*        | `m_`         | `int m_iCount;`                                   | 属于类实例。                                                  |
+| **类内部** | **静态成员变量**           | `static`    | `m_`         | `static int m_iInstanceCount;`                    | 属于类本身。不带 `s_`，命名与普通成员一致，靠 `static` 区分。 |
+| **全局域** | 普通全局变量               | *无*        | `g_`         | `int g_iGlobalTotal;`                             | 属于外部链接全局变量。                                        |
+| **全局域** | **全局静态变量**           | `static`    | `g_`         | `static int g_iInternalCounter;`                  | 属于文件内静态变量，同样由 `g_` 统治，不带 `s_`。             |
+| **局部域** | 普通局部变量 / 参数        | *无*        | *无*         | `int iCallCount = 0;`                             | 局部域安全，普通变量禁止任何空间/静态前缀。                   |
+| **局部域** | **局部静态变量**           | `static`    | **`s_`**     | `static int s_iCallCount = 0;`                    | **【局部特例】** 函数内静态变量，强制加 `s_` 以警示生命周期。 |
+
+---
+
+## 🛠️ 第二部分 B：常量命名——类内、全局、局部作用域唯一判定表
+
+> 💡 **常量判定核心**：常量指被 `const` / `constexpr` 修饰且**初始化后不可修改**的数据。常量的命名前缀规则与同作用域变量**完全一致**：类内用 `m_`、全局用 `g_`、局部静态用 `s_`、局部非静态无前缀。
+
+### 表格 2：常量（Constants）命名规范
+
+| 场景位置   | 常量类型                        | C++ 关键字     | 唯一空间前缀 | 黄金代码示例                                      | 判定线逻辑（AI/开发者必背）                                 |
+| ---------- | ------------------------------- | -------------- | ------------ | ------------------------------------------------- | ----------------------------------------------------------- |
+| **类内部** | **静态常量 / `constexpr`**      | `static`       | `m_`         | `static constexpr double m_dPi = 3.14;`           | 属于类本身的只读资产，统一使用 `m_` 空间前缀。              |
+| **类内部** | **非静态 `const` 成员**         | `const`        | `m_`         | `const int m_iMaxSize = 256;`                     | 属于类实例的只读成员，同样使用 `m_` 前缀。                  |
+| **全局域** | **全局常量 / `constexpr`**      | `constexpr`    | `g_`         | `constexpr int g_iMaxConn = 100;`                 | 全局不可变常量，统一加 `g_` 前缀，保持全局资产高度一致。    |
+| **全局域** | **全局 `const` 常量**           | `const`        | `g_`         | `const double g_dDefaultRate = 0.05;`             | 全局只读常量，统一加 `g_` 前缀。                             |
+| **局部域** | 局部普通常量                    | `const`        | *无*         | `const double dTaxRate = 0.05;`                   | 函数内非静态的普通只读常量，禁止任何空间/静态前缀。         |
+| **局部域** | **局部静态常量 / `constexpr`**  | `static`       | **`s_`**     | `static constexpr double s_dLocalFactor = 1.414;` | **【局部特例】** 函数内静态常量，强制加 `s_`。              |
 
 ---
 
@@ -73,10 +88,11 @@ $$\text{变量名} = \text{[1. 空间前缀]} + \text{[2. 局部静态]} + \text
 | **无符号长长整** | `unsigned long long` / `uint64_t` | **`ull`**    | `uint64_t ullTickCount = 0ULL;`     |
 | **浮点型**       | `float`                           | **`f`**      | `float fRate = 0.75f;`              |
 | **双精度浮点**   | `double`                          | **`d`**      | `double dPi = 3.1415926;`           |
-| **字符串**       | `std::string`                     | **`str`**    | `std::string strName = "User";`     |
 | **通用指针**     | `void*`                           | **`pv`**     | `void* pvDataBuffer = nullptr;`     |
 | **内存大小**     | `size_t` **(专用锁定)**           | **`size`**   | `size_t sizeLength = 1024;`         |
 | **指针差值**     | `ptrdiff_t` **(专用锁定)**        | **`diff`**   | `ptrdiff_t diffOffset = 16;`        |
+
+> 💡 `std::string`、`std::wstring`、`std::string_view` 的缩写定义在第五部分 STL 容器表中，不在此处重复。
 
 ### 2. 指针修饰前缀（修饰符与基础/自定义对象完美叠加）
 
@@ -99,7 +115,7 @@ $$\text{变量名} = \text{[1. 空间前缀]} + \text{[2. 局部静态]} + \text
 
 当空间前缀、静态修饰、指针修饰以及对象缩写交织在一起时，必须严格执行从左到右的**唯一物理叠加顺序**，绝对禁止乱序或堆叠：
 
-$$\text{前缀组合} = \text{空间前缀 (m\_/g\_)} + \text{局部静态 (s\_)} + \text{数组/智能/原生指针 (a/up/sp/wp/p)} + \text{对象缩写 (cl/st/en/un/i/str...)}$$
+$$\text{前缀组合} = \text{空间前缀 (m\_/g\_)} + \text{局部静态 (s\_)} + \text{数组/智能/原生/函数指针 (a/up/sp/wp/p/pfn)} + \text{对象缩写 (cl/st/en/un/i/str...)}$$
 
 ### 🌟 经典复合场景一一列举：
 
@@ -133,14 +149,29 @@ $$\text{前缀组合} = \text{空间前缀 (m\_/g\_)} + \text{局部静态 (s\_)
 
 ## 📊 第五部分：STL 容器与迭代器命名规范
 
-使用 `auto` 接收迭代器时，变量名**必须**显式包含容器和迭代器标识：
+> 💡 **核心原则**：STL 容器变量使用**简短英文缩写**作为前缀；使用 `auto` 接收迭代器时，变量名**必须**显式包含容器缩写 + `Iter` 标识。
 
-| 容器类型         | 容器变量缩写 | 对应迭代器变量前缀 | 黄金规范示例                            |
-| ---------------- | ------------ | ------------------ | --------------------------------------- |
-| `std::vector<T>` | **`vec`**    | **`vecIter`**      | `auto vecIterItem = vecData.begin();`   |
-| `std::map<K, V>` | **`map`**    | **`mapIter`**      | `auto mapIterPos = mapUser.find(iId);`  |
-| `std::list<T>`   | **`list`**   | **`listIter`**     | `auto listIterNode = listData.begin();` |
-| `std::set<T>`    | **`set`**    | **`setIter`**      | `auto setIterKey = setCodes.begin();`   |
+### 1. 容器与迭代器缩写对照表
+
+| 容器类型                      | 容器变量缩写 | 对应迭代器变量前缀 | 黄金规范示例                              |
+| ----------------------------- | ------------ | ------------------ | ----------------------------------------- |
+| `std::vector<T>`              | **`vec`**    | **`vecIter`**      | `auto vecIterItem = vecData.begin();`     |
+| `std::map<K, V>`              | **`map`**    | **`mapIter`**      | `auto mapIterPos = mapUser.find(iId);`    |
+| `std::unordered_map<K, V>`    | **`map`**    | **`mapIter`**      | `auto mapIterPos = mapCache.find(iId);`   |
+| `std::list<T>`                | **`list`**   | **`listIter`**     | `auto listIterNode = listData.begin();`   |
+| `std::set<T>`                 | **`set`**    | **`setIter`**      | `auto setIterKey = setCodes.begin();`     |
+| `std::unordered_set<T>`       | **`set`**    | **`setIter`**      | `auto setIterKey = setLookup.begin();`    |
+| `std::deque<T>`               | **`dq`**     | **`dqIter`**       | `auto dqIterFront = dqTasks.begin();`     |
+| `std::forward_list<T>`        | **`flist`**  | **`flistIter`**    | `auto flistIterHead = flistNodes.begin();` |
+| `std::array<T, N>`            | **`arr`**    | **`arrIter`**      | `auto arrIterElem = arrCoords.begin();`   |
+| `std::multiset<T>`            | **`mset`**   | **`msetIter`**     | `auto msetIterVal = msetScores.begin();`  |
+| `std::multimap<K, V>`         | **`mmap`**   | **`mmapIter`**     | `auto mmapIterEntry = mmapLogs.begin();`  |
+| `std::unordered_multiset<T>`  | **`mset`**   | **`msetIter`**     | `auto msetIterVal = msetTags.begin();`    |
+| `std::unordered_multimap<K, V>` | **`mmap`** | **`mmapIter`**     | `auto mmapIterRow = mmapIndex.begin();`   |
+| `std::span<T>`                | **`span`**   | **`spanIter`**     | `auto spanIterRow = spanBuffer.begin();`  |
+| `std::string`                 | **`str`**    | **`strIter`**      | `auto strIterChar = strName.begin();`    |
+| `std::wstring`                | **`wstr`**   | **`wstrIter`**     | `auto wstrIterCh = wstrPath.begin();`    |
+| `std::string_view`            | **`strv`**   | **`strvIter`**     | `auto strvIterCh = strvData.begin();`    |
 
 ---
 
@@ -195,23 +226,95 @@ namespace project_name = cpp_auto_generation;
 
 ## 🔍 第九部分：黄金正反判定示例（Code Review 终审标准）
 
-| 场景上下文         | ✅ 正确命名（符合 V3.5 规范） | ❌ 错误命名（典型 AI 幻觉）        | 错误根源剖析 |
-| ------------------ | ---------------------------- | --------------------------------- | ------------ |
-| 类内静态类成员变量 | `static CLogger m_clLogger;` | `static CLogger m_sclLogger;`<br> |
+| 场景上下文 | ✅ 正确命名 | ❌ 错误命名（典型 AI 幻觉） | 错误根源剖析 |
+|---|---|---|---|
+| 类内静态类成员变量 | `static CLogger m_clLogger;` | `static CLogger m_sclLogger;` | 违反类内封杀 `s_` 的红线 |
+| 类内静态类成员变量 | `static CLogger m_clLogger;` | `static CLogger sclLogger;` | 漏掉类成员必需的 `m_` 前缀 |
+| 类内共享智能指针结构体 | `std::shared_ptr<User_T> m_spstUser;` | `std::shared_ptr<User_T> m_stspUser;` | 修饰链乱序，`sp` 必须在 `st` 之前 |
+| 类内共享智能指针结构体 | `std::shared_ptr<User_T> m_spstUser;` | `std::shared_ptr<User_T> sp_m_stUser;` | 修饰链乱序，空间前缀 `m_` 必须最前 |
+| 全局静态结构体变量 | `static UserData_T g_stConfig;` | `static UserData_T g_s_stConfig;` | 全局封杀 `s_` |
+| 全局静态结构体变量 | `static UserData_T g_stConfig;` | `static UserData_T s_stConfig;` | 全局缺 `g_` 前缀，且误用 `s_` |
+| 函数内局部静态类对象 | `static CLogger s_clLocalLogger;` | `static CLogger clLocalLogger;` | 漏掉局部静态专用的 `s_` 前缀 |
+| 函数内局部静态类对象 | `static CLogger s_clLocalLogger;` | `static CLogger m_clLocalLogger;` | 局部变量误用类前缀 `m_` |
+| 函数内普通局部枚举变量 | `Status_E enCurrentStatus;` | `Status_E m_enStatus;` | 局部变量误加 `m_` 空间前缀 |
+| 函数内普通局部枚举变量 | `Status_E enCurrentStatus;` | `Status_E currentStatus;` | 漏掉了对象前缀 `en` |
 
-<br>`static CLogger sclLogger;` | 违反类内封杀 `s_` 的红线，或漏掉 `m_`。 |
-| 类内共享智能指针结构体 | `std::shared_ptr<User_T> m_spstUser;` | `std::shared_ptr<User_T> m_stspUser;`<br>
+---
 
-<br>`std::shared_ptr<User_T> sp_m_stUser;` | 修饰链乱序，智能指针前缀 `sp` 必须在对象前缀 `st` 之前。 |
-| 全局静态结构体变量 | `static UserData_T g_stConfig;` | `static UserData_T g_s_stConfig;`<br>
+## 📝 函数命名规范 (Function Naming)
 
-<br>`static UserData_T s_stConfig;` | 全局封杀 `s_`，文件静态变量统一归由 `g_` 空间统治。 |
-| 函数内局部静态类对象 | `static CLogger s_clLocalLogger;` | `static CLogger clLocalLogger;`<br>
+### 1. 普通函数和成员函数
 
-<br>`static CLogger m_clLocalLogger;` | 漏掉了局部静态专用的 `s_` 前缀，或误用了类前缀 `m_`。 |
-| 函数内普通局部枚举变量 | `Status_E enCurrentStatus;` | `Status_E m_enStatus;`<br>
+| 项目     | 规范                             |
+| -------- | -------------------------------- |
+| 命名格式 | **PascalCase**（单词首字母大写） |
+| 结构     | 动作 (Verb) + 名词 (Noun)        |
+| 要求     | 语义明确，避免缩写，避免冲突     |
 
-<br>`Status_E currentStatus;` | 局部变量误加 `m_` 空间前缀，或者漏掉了对象前缀 `en`。 |
+```cpp
+// 普通函数：动作 (Calculate) + 名词 (Sum)
+int CalculateSum(int iA, int iB);
+
+// 成员函数：动作 (Get) + 名词 (UserInfo)
+class CUser {
+public:
+    std::string GetUserInfo();
+};
+```
+
+### 2. 枚举值
+
+| 项目     | 规范                                          |
+| -------- | --------------------------------------------- |
+| 命名格式 | **全大写 + 下划线分隔**                       |
+| 结构     | `E_` 前缀 + 枚举名(大写) + `_` + 枚举值(大写) |
+| 要求     | 避免与宏冲突，统一 `E_` 前缀标识              |
+
+```cpp
+// 枚举值：E_ + 枚举名 + _ + 枚举值
+enum _Status_E {
+    E_STATUS_IDLE,
+    E_STATUS_ACTIVE,
+    E_STATUS_ERROR
+};
+
+enum _Color_E {
+    E_COLOR_RED,
+    E_COLOR_GREEN,
+    E_COLOR_BLUE
+};
+```
+
+### 3. 宏
+
+> ⚠️ **禁止使用 `#define` 定义常量宏**，如 `#define MAX_SIZE 100`，这类定义应改用 `const` / `constexpr`。
+>
+> ✅ **允许使用宏函数**，用于简单的代码片断替换，但能用普通函数或 `constexpr` 函数替代时优先使用函数。
+
+| 场景           | 命名格式                   | 示例                                         |
+| -------------- | -------------------------- | -------------------------------------------- |
+| 宏函数         | **全大写 + 下划线分隔**    | `#define CALCULATE_SUM(A, B) ((A) + (B))`    |
+| 头文件保护宏   | `_` + 全大写路径 + `_H_`   | `#ifndef _MYPROJECT_UTILS_LOGGER_H_`         |
+| 条件编译宏     | 全大写 + 下划线分隔        | `#define _DEBUG_MODE`                        |
+
+```cpp
+// ✅ 允许：宏函数
+#define CALCULATE_SUM(A, B) ((A) + (B))
+#define SAFE_DELETE(ptr) do { delete (ptr); (ptr) = nullptr; } while (0)
+
+// ✅ 允许：头文件保护宏
+#ifndef _MYPROJECT_UTILS_LOGGER_H_
+#define _MYPROJECT_UTILS_LOGGER_H_
+// ... 头文件内容 ...
+#endif // _MYPROJECT_UTILS_LOGGER_H_
+
+// ✅ 允许：条件编译宏（平台/功能开关）
+#define _DEBUG_MODE
+
+// ❌ 禁止：常量宏 → 改用 const / constexpr
+// #define MAX_CONNECTIONS 100                       // 禁止！
+constexpr int g_iMaxConnections = 100;               // 正确做法
+```
 
 ---
 
@@ -235,17 +338,44 @@ Strict Scope & Prefix Ordering Constraints:
    - If STATIC (static variable or static constexpr) -> ALWAYS prefix with 's_' (e.g., s_iCallCount, s_stCachedData, s_enLastStatus). This is the ONLY area where 's_' is permitted.
 
 Mandatory Type Mappings (Anti-Hallucination Lock):
-- Primitive Types: bool -> 'b', char/int8_t -> 'c', uint8_t -> 'uc', int16_t -> 's', uint16_t -> 'us', int/int32_t -> 'i', uint32_t -> 'ui', long -> 'l', int64_t -> 'll', uint64_t -> 'ull', float -> 'f', double -> 'd', std::string -> 'str', void* -> 'pv'.
+- Primitive Types: bool -> 'b', char/int8_t -> 'c', uint8_t -> 'uc', int16_t -> 's', uint16_t -> 'us', int/int32_t -> 'i', uint32_t -> 'ui', long -> 'l', int64_t -> 'll', uint64_t -> 'ull', float -> 'f', double -> 'd', void* -> 'pv'.
 - Lock size_t to 'size' (e.g., sizeLength). Do NOT use 'ul' or 'ull' for size_t.
+- Lock ptrdiff_t to 'diff' (e.g., diffOffset).
+- String types: std::string -> 'str', std::wstring -> 'wstr', std::string_view -> 'strv' (see Part 5 for STL container rules).
 - Complex Compound Objects (Suffixes & Prefixes):
   * Class (CName) -> prefix 'cl' (e.g., clUser)
   * Struct (Name_T) -> prefix 'st' (e.g., stData)
   * Enum (Name_E) -> prefix 'en' (e.g., enStatus)
   * Union (Name_U) -> prefix 'un' (e.g., unBuffer)
+- STL Containers: vector -> 'vec', map -> 'map', list -> 'list', set -> 'set', deque -> 'dq', forward_list -> 'flist', array -> 'arr', multiset -> 'mset', multimap -> 'mmap', span -> 'span' (see Part 5 for full list).
 
 Complex Compound Objects Prefix Sequence (Strict Left-to-Right Ordering):
-- Formula: [Space: m_/g_] -> [Local Static: s_] -> [Smart/Native Pointer: up/sp/wp/p] -> [Object Type: cl/st/en/un] -> Name
+- Formula: [Space: m_/g_] -> [Local Static: s_] -> [Smart/Native Pointer: up/sp/wp/p/a/pfn] -> [Object Type: cl/st/en/un/str/i/...] -> Name
 - Example: Shared pointer to a class instance inside class scope MUST be 'm_spcl[Name]' (e.g., m_spclDatabase). NEVER 'm_clspDatabase'.
 - STL Iterators: Iterator assigned via auto MUST use '[Container]Iter' prefix (e.g., auto vecIterPos = vecData.begin();). Never use 'auto' for primitive types.
+
+Function, Enum & Macro Naming:
+- Functions: PascalCase, Verb+Noun (e.g., int CalculateSum(int iA, int iB);).
+- Member functions: same as functions (e.g., std::string GetUserInfo();).
+- Enum values: E_ + UPPER_SNAKE_CASE (e.g., E_STATUS_IDLE, E_COLOR_RED).
+- Macro functions: ALL_CAPS_SNAKE_CASE, allowed for code snippets (e.g., #define SAFE_DELETE(ptr) do { delete (ptr); (ptr) = nullptr; } while (0)).
+- Macro ban: #define for constant macros is FORBIDDEN (e.g., #define MAX_SIZE 100). Use const/constexpr instead.
+
+Boolean Naming:
+- bool variables MUST use one of: bIs, bHas, bCan, bShould (e.g., bIsReady, bHasData, bCanExecute, bShouldSave).
+
+auto Usage:
+- ALLOWED for iterators (e.g., auto vecIter = vecData.begin();) and smart pointer creation (e.g., auto upclBuffer = std::make_unique<CBuffer>();).
+- FORBIDDEN for primitive types (e.g., auto iResult = Calculate(); is WRONG).
+
+Namespace Naming:
+- All lowercase (e.g., namespace myproject { }).
+- Anonymous namespaces OK (namespace { }).
+
+Type Declaration Naming:
+- Class: C + PascalCase (e.g., CUserManager).
+- Struct: _ + PascalCase + _T (e.g., _UserData_T).
+- Enum: _ + PascalCase + _E (e.g., _Status_E).
+- Union: _ + PascalCase + _U (e.g., _Buffer_U).
 
 ```
